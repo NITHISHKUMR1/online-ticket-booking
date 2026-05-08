@@ -1,0 +1,109 @@
+/* ─── SEAT BOOKING ──────────────────────── */
+.seatbooking { padding-bottom: 120px; }
+
+.seatbooking__header {
+  padding: var(--space-2xl) 0 var(--space-xl);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-2xl);
+}
+
+.seatbooking__movie-info {
+  display: flex; align-items: center; gap: var(--space-lg);
+}
+
+.seatbooking__poster {
+  width: 64px; height: 88px; object-fit: cover;
+  border-radius: var(--radius-md); border: 1px solid var(--border-gold);
+  flex-shrink: 0;
+}
+
+.seatbooking__title { font-size: 1.6rem; font-weight: 900; margin-bottom: var(--space-sm); }
+
+.seatbooking__meta {
+  display: flex; align-items: center; gap: var(--space-lg);
+  font-size: 0.875rem; color: var(--text-secondary); flex-wrap: wrap;
+}
+.seatbooking__meta span { display: flex; align-items: center; gap: 6px; }
+
+/* Pricing */
+.seatbooking__pricing {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: var(--space-md); margin-bottom: var(--space-2xl);
+}
+
+.seatbooking__price-card {
+  padding: var(--space-lg); border-radius: var(--radius-lg);
+  border: 1.5px solid; text-align: center;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.seatbooking__price-card--platinum {
+  background: rgba(167,139,250,0.08);
+  border-color: rgba(167,139,250,0.35);
+}
+.seatbooking__price-card--gold {
+  background: rgba(245,158,11,0.08);
+  border-color: rgba(245,158,11,0.35);
+}
+.seatbooking__price-card--silver {
+  background: rgba(148,163,184,0.06);
+  border-color: rgba(148,163,184,0.25);
+}
+
+.seatbooking__price-tier {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.seatbooking__price-card--platinum .seatbooking__price-tier { color: var(--violet-400); }
+.seatbooking__price-card--gold     .seatbooking__price-tier { color: var(--gold-400); }
+
+.seatbooking__price-amount {
+  font-size: 1.5rem; font-weight: 900; color: var(--text-primary);
+}
+
+.seatbooking__price-rows {
+  font-size: 0.72rem; color: var(--text-muted);
+}
+
+/* Sticky CTA */
+.seatbooking__cta {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(7,9,15,0.95);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-gold);
+  padding: var(--space-md) var(--space-xl);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg);
+  z-index: 100;
+  box-shadow: 0 -8px 40px rgba(245,158,11,0.1);
+}
+
+.seatbooking__cta-info {
+  display: flex; align-items: center; gap: var(--space-2xl); flex: 1;
+}
+
+.seatbooking__cta-seats {
+  display: block; font-weight: 800; font-size: 1rem; color: var(--gold-400);
+}
+
+.seatbooking__cta-list {
+  display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;
+}
+
+.seatbooking__cta-total {
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.seatbooking__cta-total span { font-size: 0.75rem; color: var(--text-muted); }
+.seatbooking__cta-total strong {
+  font-size: 1.6rem; font-weight: 900;
+  background: var(--grad-gold); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.seatbooking__cta-btn { flex-shrink: 0; }
+
+@media (max-width: 600px) {
+  .seatbooking__pricing { grid-template-columns: 1fr; }
+  .seatbooking__cta { flex-direction: column; gap: var(--space-md); }
+  .seatbooking__cta-info { width: 100%; }
+  .seatbooking__cta-btn { width: 100%; justify-content: center; }
+}

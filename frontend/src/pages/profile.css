@@ -1,0 +1,74 @@
+/* ─── PROFILE ───────────────────────────── */
+.profile { padding-bottom: var(--space-3xl); }
+
+.profile__header {
+  display: flex; align-items: center; gap: var(--space-2xl);
+  padding: var(--space-2xl) 0; border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--space-2xl); flex-wrap: wrap;
+}
+
+.profile__avatar-wrap { position: relative; flex-shrink: 0; }
+.profile__avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: var(--grad-gold); color: #000;
+  font-size: 2.5rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.profile__avatar-ring {
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(var(--bg-void),var(--bg-void)) padding-box, var(--grad-gold) border-box;
+  animation: pulse-glow 3s ease infinite;
+}
+
+.profile__user { flex: 1; }
+.profile__name  { font-size: clamp(1.4rem,3vw,2rem); font-weight: 900; margin-bottom: 6px; }
+.profile__email { font-size: 0.875rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-bottom: var(--space-lg); }
+
+.profile__stats { display: flex; gap: var(--space-2xl); flex-wrap: wrap; }
+.profile__stat  { display: flex; flex-direction: column; gap: 2px; }
+.profile__stat strong { font-size: 1.3rem; font-weight: 800; background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.profile__stat span   { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+.profile__logout { flex-shrink: 0; margin-left: auto; }
+
+/* Tabs */
+.profile__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-subtle); margin-bottom: var(--space-2xl); }
+.profile__tab { padding: 12px 24px; background: none; border: none; cursor: pointer; font-size: 0.9rem; font-weight: 600; font-family: var(--font-body); color: var(--text-muted); border-bottom: 2px solid transparent; transition: var(--transition-base); margin-bottom: -1px; }
+.profile__tab:hover { color: var(--text-secondary); }
+.profile__tab--active { color: var(--gold-400); border-bottom-color: var(--gold-500); }
+
+/* Empty */
+.profile__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); padding: var(--space-3xl) 0; text-align: center; }
+.profile__empty-icon { font-size: 3rem; color: var(--text-disabled); }
+.profile__empty h3 { font-family: var(--font-body); font-size: 1.1rem; color: var(--text-secondary); }
+.profile__empty p  { font-size: 0.875rem; color: var(--text-muted); }
+
+/* Booking cards */
+.profile__bookings { display: flex; flex-direction: column; gap: var(--space-md); }
+.profile__booking {
+  display: flex; align-items: center; gap: var(--space-lg);
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl); padding: var(--space-lg);
+  transition: var(--transition-slow);
+}
+.profile__booking:hover { border-color: var(--border-gold); box-shadow: var(--shadow-md); }
+
+.profile__booking-poster { width: 60px; height: 84px; object-fit: cover; border-radius: var(--radius-md); flex-shrink: 0; border: 1px solid var(--border-dim); }
+.profile__booking-info { flex: 1; }
+.profile__booking-top { display: flex; align-items: center; gap: var(--space-md); margin-bottom: 8px; flex-wrap: wrap; }
+.profile__booking-top h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
+.profile__booking-meta { display: flex; gap: var(--space-lg); flex-wrap: wrap; margin-bottom: 10px; }
+.profile__booking-meta span { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--text-muted); }
+.profile__booking-seats { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.profile__booking-amount { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.profile__booking-total { font-size: 1.2rem; font-weight: 800; background: var(--grad-gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.profile__booking-id { font-size: 0.68rem; color: var(--text-disabled); font-family: monospace; }
+
+@media (max-width: 640px) {
+  .profile__header { flex-direction: column; align-items: flex-start; }
+  .profile__logout { margin-left: 0; }
+  .profile__booking { flex-direction: column; align-items: flex-start; }
+  .profile__booking-amount { align-items: flex-start; }
+}
